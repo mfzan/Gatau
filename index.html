@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>mfzanID · Cerita pendek dunia nyata</title>
+    <meta
+      name="description"
+      content="Animasi 3D pendek tentang cara kerja dan strategi dunia nyata mulai dari pertanian, peternakan, perikanan, hingga perkebunan. Dibuat oleh Diky Muhamad Fauzan."
+    />
+    <meta name="theme-color" content="#F6F4EF" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23F6F4EF'/%3E%3Crect x='5' y='5' width='10' height='10' rx='3.5' fill='%232D6A4F'/%3E%3Crect x='17' y='5' width='10' height='10' rx='3.5' fill='%23F2C230'/%3E%3Crect x='5' y='17' width='10' height='10' rx='3.5' fill='%23D94E4E'/%3E%3Crect x='17' y='17' width='10' height='10' rx='3.5' fill='%232D6A4F'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="paper-grain" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="container">
+        <div class="header-bar">
+          <a href="#top" class="brand" aria-label="mfzanID beranda">
+            <span class="brand-mark" aria-hidden="true">
+              <span class="bm-sq bm-tl"></span>
+              <span class="bm-sq bm-tr"></span>
+              <span class="bm-sq bm-bl"></span>
+              <span class="bm-sq bm-br"></span>
+            </span>
+            <span class="brand-name">mfzanID</span>
+          </a>
+
+          <div class="header-right">
+            <nav class="site-nav" aria-label="Navigasi utama">
+              <a href="#cerita">Cerita</a>
+              <a href="#kreator">Kreator</a>
+              <a href="#akun" class="nav-secondary">Akun Resmi</a>
+              <a href="#faq" class="nav-secondary">FAQ</a>
+            </nav>
+
+            <a
+              href="https://www.youtube.com/@mfzanID"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-header"
+              data-channel-link
+            >
+              <span>YouTube</span>
+              <span class="header-cta-handle">@mfzanID</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="top" class="hero-section">
+        <div class="container hero-intro">
+          <h1 class="hero-title">
+            Cerita pendek <span class="hero-nowrap-sm">dunia nyata</span><br />
+            mulai dari<br />
+            <span class="hero-word-box">
+              <span id="hero-cycling-word" class="hero-cycling-word" aria-live="polite"
+                >pertanian.</span
+              >
+            </span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Tokoh dan ceritanya fiksi, tapi cara kerja dan strategi yang dipakai memang ada di dunia
+            nyata. Animasi 3D pendek oleh Diky Muhamad Fauzan.
+          </p>
+
+          <div class="hero-actions">
+            <button type="button" id="hero-watch-btn" class="btn btn-dark">
+              Tonton episode pilihan
+            </button>
+            <a href="#kreator" class="btn btn-light">Orang di balik layar</a>
+          </div>
+
+          <p class="hero-note">Putar langsung di halaman ini, tanpa pindah aplikasi.</p>
+        </div>
+
+        <div class="hero-stage-wrap">
+          <div class="hero-ribbon" aria-hidden="true"></div>
+          <div class="container">
+            <div
+              id="hero-showcase-grid"
+              class="hero-showcase-grid"
+              aria-label="Cuplikan episode pilihan"
+            ></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="cerita" class="cerita-section">
+        <div class="container">
+          <div class="cerita-header">
+            <div class="cerita-heading-col">
+              <p class="eyebrow">
+                <span class="eyebrow-dot" aria-hidden="true"></span>
+                <span>CHANNEL KAMI</span>
+              </p>
+              <h2 class="section-title">Mulai dari dua episode ini.</h2>
+              <p class="section-lead">
+                Cerita pendek seputar pertanian, peternakan, perikanan, dan perkebunan. Episode baru
+                di YouTube @mfzanID otomatis menyusul ke daftar ini.
+              </p>
+            </div>
+
+            <div class="cerita-stats-col">
+              <div class="stats-cards">
+                <div class="stat-card">
+                  <span class="stat-label">Tayangan seri ini di YouTube</span>
+                  <strong id="stat-series-views" class="stat-value">3,6 Jt+</strong>
+                </div>
+                <div class="stat-card">
+                  <span class="stat-label">Subscriber @mfzanID</span>
+                  <strong id="stat-subscribers" class="stat-value">3,19 Rb+</strong>
+                </div>
+              </div>
+              <p id="stat-footnote" class="stats-footnote">
+                Data YouTube @mfzanID, tercatat hingga 28 Des 2026.
+              </p>
+            </div>
+          </div>
+
+          <div
+            id="category-filters"
+            class="filter-bar"
+            role="toolbar"
+            aria-label="Filter topik cerita"
+          ></div>
+
+          <div id="episode-grid" class="episode-grid"></div>
+        </div>
+      </section>
+
+      <section id="kreator" class="kreator-section">
+        <div class="container kreator-container">
+          <div class="kreator-grid">
+            <div class="kreator-copy">
+              <p class="eyebrow">
+                <span class="eyebrow-dot" aria-hidden="true"></span>
+                <span>DI BALIK LAYAR</span>
+              </p>
+              <h2 class="section-title">Otak manusia, tangan kode.</h2>
+              <p class="kreator-paragraph">
+                mfzanID dikerjakan oleh <strong>Diky Muhamad Fauzan</strong>. Alih-alih memakai
+                generator video mentah yang hasilnya sering melantur, setiap adegan animasi 3D di
+                sini disusun berbasis kode memakai <strong>Remotion + Three.js</strong>.
+              </p>
+              <p class="kreator-paragraph">
+                Untuk menjaga cerita tetap rapi, Diky memisahkan dokumen brief Markdown khusus untuk
+                aturan naskah, fokus topik lapangan, hingga sudut kamera. AI dipakai sebatas asisten
+                produksi yang patuh pada catatan tersebut, bukan pengganti riset maupun pengarah
+                cerita.
+              </p>
+
+              <div class="kreator-chips" aria-label="Perangkat produksi">
+                <span class="chip chip-highlight">Diky Muhamad Fauzan</span>
+                <span class="chip">Remotion + Three.js</span>
+                <span class="chip">Brief Markdown</span>
+              </div>
+            </div>
+
+            <div class="kreator-stage">
+              <div class="kreator-backing" aria-hidden="true"></div>
+              <img
+                src="./media/diky-cutout.png"
+                alt="Diky Muhamad Fauzan"
+                width="446"
+                height="660"
+                class="kreator-cutout"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="akun" class="akun-section">
+        <div class="container">
+          <div class="akun-grid">
+            <div class="akun-copy">
+              <p class="eyebrow eyebrow-light">
+                <span class="eyebrow-dot eyebrow-dot-yellow" aria-hidden="true"></span>
+                <span>KANAL VERIFIKASI</span>
+              </p>
+              <h2 class="section-title section-title-light">Akun resmi cuma empat ini.</h2>
+              <p class="akun-lead">
+                Semua video pendek mfzanID hanya tayang lewat empat akun resmi berikut. Bila ada
+                akun lain dengan nama serupa atau mengirim pesan meminta sesuatu atas nama Diky,
+                akun tersebut bukan milik kami.
+              </p>
+              <a
+                href="https://www.youtube.com/@mfzanID"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-yellow"
+                data-channel-link
+              >
+                Buka YouTube @mfzanID
+              </a>
+            </div>
+
+            <div id="official-accounts-grid" class="accounts-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="faq-section">
+        <div class="container">
+          <div class="faq-grid">
+            <div class="faq-intro">
+              <p class="eyebrow">
+                <span class="eyebrow-dot" aria-hidden="true"></span>
+                <span>TANYA JAWAB</span>
+              </p>
+              <h2 class="section-title">Masih penasaran?</h2>
+              <p class="section-lead">
+                Jawaban singkat seputar latar cerita, proses pembuatan animasi, dan kanal resmi
+                mfzanID.
+              </p>
+            </div>
+
+            <div id="faq-list" class="faq-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-bar">
+          <a href="#top" class="brand brand-footer" aria-label="Kembali ke atas">
+            <span class="brand-mark" aria-hidden="true">
+              <span class="bm-sq bm-tl"></span>
+              <span class="bm-sq bm-tr"></span>
+              <span class="bm-sq bm-bl"></span>
+              <span class="bm-sq bm-br"></span>
+            </span>
+            <span class="brand-name">mfzanID</span>
+          </a>
+
+          <nav id="footer-links" class="footer-links" aria-label="Tautan kanal resmi"></nav>
+
+          <button
+            type="button"
+            id="motion-toggle"
+            class="motion-toggle"
+            aria-pressed="false"
+            title="Atur animasi halaman"
+          >
+            <span class="motion-dot" aria-hidden="true"></span>
+            <span id="motion-toggle-text">Gerak: Aktif</span>
+          </button>
+        </div>
+      </div>
+    </footer>
+
+    <div id="copy-toast" class="copy-toast" role="status" aria-live="polite" hidden></div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
