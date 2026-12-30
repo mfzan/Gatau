@@ -437,19 +437,25 @@ export function initHackerPortrait(options: {
     }
   }
 
-  function updatePointerFromEvent(event: PointerEvent): void {
+  function updatePointerCoords(clientX: number, clientY: number): void {
     const rect = canvas.getBoundingClientRect();
-    pointer.x = event.clientX - rect.left;
-    pointer.y = event.clientY - rect.top;
+    pointer.x = clientX - rect.left;
+    pointer.y = clientY - rect.top;
     pointer.active = true;
   }
 
   const handlePointerMove = (event: PointerEvent): void => {
-    updatePointerFromEvent(event);
+    if (event.pointerType === 'touch') {
+      return;
+    }
+    updatePointerCoords(event.clientX, event.clientY);
   };
 
   const handlePointerDown = (event: PointerEvent): void => {
-    updatePointerFromEvent(event);
+    if (event.pointerType === 'touch') {
+      return;
+    }
+    updatePointerCoords(event.clientX, event.clientY);
     if (!reducedMotion && mode === 'code') {
       applyImpulse(pointer.x, pointer.y, 96, 11);
     }
@@ -461,10 +467,50 @@ export function initHackerPortrait(options: {
     pointer.y = -9999;
   };
 
+  const handleTouchStart = (event: TouchEvent): void => {
+    const touch = event.touches[0];
+    if (!touch) {
+      return;
+    }
+    if (event.cancelable) {
+      event.preventDefault();
+    }
+    updatePointerCoords(touch.clientX, touch.clientY);
+    if (!reducedMotion && mode === 'code') {
+      applyImpulse(pointer.x, pointer.y, 92, 10);
+    }
+  };
+
+  const handleTouchMove = (event: TouchEvent): void => {
+    const touch = event.touches[0];
+    if (!touch) {
+      return;
+    }
+    if (event.cancelable) {
+      event.preventDefault();
+    }
+    updatePointerCoords(touch.clientX, touch.clientY);
+  };
+
+  const handleTouchEnd = (): void => {
+    pointer.active = false;
+    pointer.x = -9999;
+    pointer.y = -9999;
+  };
+
+  const handleContextMenu = (event: MouseEvent): void => {
+    event.preventDefault();
+  };
+
   canvas.addEventListener('pointermove', handlePointerMove, { passive: true });
   canvas.addEventListener('pointerdown', handlePointerDown, { passive: true });
   canvas.addEventListener('pointerleave', handlePointerLeave);
   canvas.addEventListener('pointercancel', handlePointerLeave);
+  canvas.addEventListener('touchstart', handleTouchStart, { passive: false });
+  canvas.addEventListener('touchmove', handleTouchMove, { passive: false });
+  canvas.addEventListener('touchend', handleTouchEnd);
+  canvas.addEventListener('touchcancel', handleTouchEnd);
+  canvas.addEventListener('contextmenu', handleContextMenu);
 
   const resizeObserver = new ResizeObserver(() => {
     resize();
@@ -553,6 +599,11 @@ export function initHackerPortrait(options: {
       canvas.removeEventListener('pointerdown', handlePointerDown);
       canvas.removeEventListener('pointerleave', handlePointerLeave);
       canvas.removeEventListener('pointercancel', handlePointerLeave);
+      canvas.removeEventListener('touchstart', handleTouchStart);
+      canvas.removeEventListener('touchmove', handleTouchMove);
+      canvas.removeEventListener('touchend', handleTouchEnd);
+      canvas.removeEventListener('touchcancel', handleTouchEnd);
+      canvas.removeEventListener('contextmenu', handleContextMenu);
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
     },
