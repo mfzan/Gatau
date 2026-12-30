@@ -42,6 +42,14 @@ Jika `YOUTUBE_API_KEY` belum diisi, skrip `scripts/sync-youtube.mjs` akan keluar
 - `public/data/youtube.json`: data statistik channel dan daftar episode hasil sinkronisasi.
 - `src/data/site.ts`: tipe data TypeScript, akun resmi, daftar tanya jawab (FAQ), dan data cadangan.
 - `public/media/ep001.jpg` dan `public/media/ep002.jpg`: sampul lokal untuk dua episode awal. Episode baru (`EP 03` dan seterusnya) otomatis memakai sampul resolusi tertinggi dari YouTube.
-- `public/media/diky-cutout.png`: foto potongan transparan Diky Muhamad Fauzan untuk bagian kreator.
+- `public/media/diky-cutout.png`: foto potongan transparan Diky Muhamad Fauzan untuk potret kode ASCII interaktif di bagian kreator.
 - `scripts/sync-youtube.mjs`: skrip pengambil data YouTube Data API v3.
 - `.github/workflows/sync-youtube.yml` dan `.github/workflows/deploy.yml`: jadwal sinkronisasi berkala dan penerbitan ke GitHub Pages.
+
+## Menambah video MP4 lokal (opsional, biar 1 tap langsung jalan)
+
+Kalau nanti mau mengganti embed YouTube jadi video `.mp4` langsung (1 tap langsung putar ada suara tanpa tampilan YouTube):
+
+1. Simpan file video (disarankan dikompres dulu biar ringan) ke `public/media/`, misalnya `public/media/ep001.mp4`.
+2. Buka `public/data/youtube.json`, lalu tambahkan `"localVideo": "./media/ep001.mp4"` di episode yang diinginkan.
+3. Commit dan push ke branch `main`. Field `localVideo` otomatis dijaga oleh `scripts/sync-youtube.mjs` jadi tidak akan tertimpa saat sinkronisasi YouTube jalan.

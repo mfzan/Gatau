@@ -6,45 +6,55 @@
     <title>mfzanID · Cerita pendek dunia nyata</title>
     <meta
       name="description"
-      content="Animasi 3D pendek tentang cara kerja dan strategi dunia nyata mulai dari pertanian, peternakan, perikanan, hingga perkebunan. Dibuat oleh Diky Muhamad Fauzan."
+      content="Cerita pendek animasi 3D tentang pertanian, peternakan, perikanan, dan perkebunan. Tokoh dan ceritanya fiksi, cara kerjanya nyata. Karya Diky Muhamad Fauzan."
     />
-    <meta name="theme-color" content="#F6F4EF" />
+    <meta name="theme-color" content="#F2F1EC" />
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23F6F4EF'/%3E%3Crect x='5' y='5' width='10' height='10' rx='3.5' fill='%232D6A4F'/%3E%3Crect x='17' y='5' width='10' height='10' rx='3.5' fill='%23F2C230'/%3E%3Crect x='5' y='17' width='10' height='10' rx='3.5' fill='%23D94E4E'/%3E%3Crect x='17' y='17' width='10' height='10' rx='3.5' fill='%232D6A4F'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F2F1EC'/%3E%3Cpath d='M12 12C12 8.7 14.7 6 18 6H48C52.4 6 56 9.6 56 14C56 17.3 53.3 20 50 20H20C15.6 20 12 16.4 12 12Z' fill='%232D6A4F'/%3E%3Cpath d='M49.5 18.5C52.5 21.5 52.5 26.3 49.5 29.3L27.3 51.5C24.3 54.5 19.5 54.5 16.5 51.5C13.5 48.5 13.5 43.7 16.5 40.7L38.7 18.5C41.7 15.5 46.5 15.5 49.5 18.5Z' fill='%23111714'/%3E%3Cpath d='M33 44H50C53.3 44 56 46.7 56 50V52C56 55.3 53.3 58 50 58H33C29.7 58 27 55.3 27 52V50C27 46.7 29.7 44 33 44Z' fill='%23F2C230'/%3E%3Ccircle cx='16' cy='31' r='6' fill='%23D94E4E'/%3E%3C/svg%3E"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=Sora:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
   </head>
   <body>
-    <div class="paper-grain" aria-hidden="true"></div>
+    <div class="ambient-spotlight" aria-hidden="true"></div>
 
     <header class="site-header">
       <div class="container">
         <div class="header-bar">
           <a href="#top" class="brand" aria-label="mfzanID beranda">
-            <span class="brand-mark" aria-hidden="true">
-              <span class="bm-sq bm-tl"></span>
-              <span class="bm-sq bm-tr"></span>
-              <span class="bm-sq bm-bl"></span>
-              <span class="bm-sq bm-br"></span>
-            </span>
-            <span class="brand-name">mfzanID</span>
+            <svg class="brand-logo-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path
+                d="M12 12C12 8.68629 14.6863 6 18 6H48C52.4183 6 56 9.58172 56 14C56 17.3137 53.3137 20 50 20H20C15.5817 20 12 16.4183 12 12Z"
+                fill="var(--logo-top)"
+              />
+              <path
+                d="M49.5 18.5C52.5 21.5 52.5 26.3 49.5 29.3L27.3 51.5C24.3 54.5 19.5 54.5 16.5 51.5C13.5 48.5 13.5 43.7 16.5 40.7L38.7 18.5C41.7 15.5 46.5 15.5 49.5 18.5Z"
+                fill="var(--logo-mid)"
+              />
+              <path
+                d="M33 44H50C53.3137 44 56 46.6863 56 50V52C56 55.3137 53.3137 58 50 58H33C29.6863 58 27 55.3137 27 52V50C27 46.6863 29.6863 44 33 44Z"
+                fill="#F2C230"
+              />
+              <circle cx="16" cy="31" r="6" fill="#D94E4E" />
+            </svg>
+            <span class="brand-name">mfzan<span>ID</span></span>
           </a>
 
-          <div class="header-right">
-            <nav class="site-nav" aria-label="Navigasi utama">
-              <a href="#cerita">Cerita</a>
-              <a href="#kreator">Kreator</a>
-              <a href="#akun" class="nav-secondary">Akun Resmi</a>
-              <a href="#faq" class="nav-secondary">FAQ</a>
-            </nav>
+          <nav class="site-nav" aria-label="Navigasi utama">
+            <a href="#topik" data-nav-link="topik">Topik</a>
+            <a href="#cerita" data-nav-link="cerita">Episode</a>
+            <a href="#kreator" data-nav-link="kreator">Kreator</a>
+            <a href="#akun" data-nav-link="akun">Akun</a>
+            <a href="#faq" data-nav-link="faq">FAQ</a>
+          </nav>
 
+          <div class="header-actions">
             <a
               href="https://www.youtube.com/@mfzanID"
               target="_blank"
@@ -55,75 +65,210 @@
               <span>YouTube</span>
               <span class="header-cta-handle">@mfzanID</span>
             </a>
+
+            <button
+              type="button"
+              id="mobile-menu-btn"
+              class="menu-toggle-btn"
+              aria-expanded="false"
+              aria-controls="mobile-drawer"
+              aria-label="Buka menu navigasi"
+            >
+              <span class="menu-lines" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+              </span>
+              <span id="mobile-menu-label">Menu</span>
+            </button>
           </div>
         </div>
+      </div>
+
+      <div id="mobile-drawer" class="mobile-drawer" hidden>
+        <div class="container">
+          <div class="mobile-drawer-panel">
+            <nav class="mobile-nav-list" aria-label="Menu navigasi HP">
+              <a href="#topik" class="mobile-nav-link">
+                <span class="mobile-nav-num">01</span>
+                <span>4 Topik & Tebakan</span>
+                <span class="mobile-nav-arrow" aria-hidden="true">→</span>
+              </a>
+              <a href="#cerita" class="mobile-nav-link">
+                <span class="mobile-nav-num">02</span>
+                <span>Arsip Episode</span>
+                <span class="mobile-nav-arrow" aria-hidden="true">→</span>
+              </a>
+              <a href="#kreator" class="mobile-nav-link">
+                <span class="mobile-nav-num">03</span>
+                <span>Kreator & Potret Kode</span>
+                <span class="mobile-nav-arrow" aria-hidden="true">→</span>
+              </a>
+              <a href="#akun" class="mobile-nav-link">
+                <span class="mobile-nav-num">04</span>
+                <span>Akun Resmi</span>
+                <span class="mobile-nav-arrow" aria-hidden="true">→</span>
+              </a>
+              <a href="#faq" class="mobile-nav-link">
+                <span class="mobile-nav-num">05</span>
+                <span>Tanya Jawab (FAQ)</span>
+                <span class="mobile-nav-arrow" aria-hidden="true">→</span>
+              </a>
+            </nav>
+
+            <div class="mobile-drawer-footer">
+              <a
+                href="https://www.youtube.com/@mfzanID"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-dark mobile-yt-btn"
+                data-channel-link
+              >
+                Buka YouTube @mfzanID ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-progress-track" aria-hidden="true">
+        <div id="scroll-progress" class="scroll-progress-bar"></div>
       </div>
     </header>
 
     <main>
       <section id="top" class="hero-section">
-        <div class="container hero-intro">
-          <h1 class="hero-title">
-            Cerita pendek <span class="hero-nowrap-sm">dunia nyata</span><br />
-            mulai dari<br />
-            <span class="hero-word-box">
-              <span id="hero-cycling-word" class="hero-cycling-word" aria-live="polite"
-                >pertanian.</span
-              >
-            </span>
-          </h1>
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <div class="hero-status-pill">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>@mfzanID</span>
+                <span class="status-sep" aria-hidden="true">·</span>
+                <span id="hero-pill-stat">3,6 Jt+ tayangan</span>
+              </div>
 
-          <p class="hero-subtitle">
-            Tokoh dan ceritanya fiksi, tapi cara kerja dan strategi yang dipakai memang ada di dunia
-            nyata. Animasi 3D pendek oleh Diky Muhamad Fauzan.
-          </p>
+              <h1 class="hero-title">
+                Cerita pendek<br />
+                dunia nyata soal<br />
+                <span class="hero-serif-wrap">
+                  <span id="hero-cycling-word" class="hero-cycling-word" aria-live="polite"
+                    >pertanian.</span
+                  >
+                </span>
+              </h1>
 
-          <div class="hero-actions">
-            <button type="button" id="hero-watch-btn" class="btn btn-dark">
-              Tonton episode pilihan
-            </button>
-            <a href="#kreator" class="btn btn-light">Orang di balik layar</a>
+              <p class="hero-subtitle">
+                Tokoh dan ceritanya fiksi, tapi cara kerja sama strategi yang dipakai memang ada di
+                dunia nyata. Animasi 3D singkat oleh <strong>Diky Muhamad Fauzan</strong>.
+              </p>
+
+              <div class="hero-actions">
+                <button type="button" id="hero-watch-btn" class="btn btn-dark">
+                  <span>Putar episode pilihan</span>
+                  <span aria-hidden="true">▶</span>
+                </button>
+                <a href="#kreator" class="btn btn-outline">
+                  <span>Coba potret kode</span>
+                  <span aria-hidden="true">↓</span>
+                </a>
+              </div>
+
+              <div class="hero-mini-metrics">
+                <div class="mini-metric">
+                  <span class="mini-metric-label">Tayangan seri</span>
+                  <strong id="hero-metric-views" class="mini-metric-val">3,6 Jt+</strong>
+                </div>
+                <div class="mini-metric">
+                  <span class="mini-metric-label">Subscriber</span>
+                  <strong id="hero-metric-subs" class="mini-metric-val">3,19 Rb+</strong>
+                </div>
+                <div class="mini-metric">
+                  <span class="mini-metric-label">Produksi</span>
+                  <strong class="mini-metric-val">Remotion + 3D</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-stage">
+              <div class="deck-shell">
+                <div class="deck-topbar">
+                  <div id="deck-tabs" class="deck-tabs" role="tablist" aria-label="Pilih episode"></div>
+                  <button type="button" id="deck-next-btn" class="deck-next-btn">
+                    Ganti <span aria-hidden="true">↻</span>
+                  </button>
+                </div>
+
+                <div id="hero-deck-stage" class="hero-deck-stage" aria-label="Pemutar cuplikan"></div>
+              </div>
+            </div>
           </div>
-
-          <p class="hero-note">Putar langsung di halaman ini, tanpa pindah aplikasi.</p>
         </div>
+      </section>
 
-        <div class="hero-stage-wrap">
-          <div class="hero-ribbon" aria-hidden="true"></div>
-          <div class="container">
-            <div
-              id="hero-showcase-grid"
-              class="hero-showcase-grid"
-              aria-label="Cuplikan episode pilihan"
-            ></div>
+      <div class="marquee-band" aria-hidden="true">
+        <div id="marquee-track" class="marquee-track"></div>
+      </div>
+
+      <section id="topik" class="topik-section">
+        <div class="container">
+          <div class="section-head-split reveal-up">
+            <div>
+              <p class="eyebrow">
+                <span class="eyebrow-code">01</span>
+                <span>4 BIDANG CERITA</span>
+              </p>
+              <h2 class="section-title">
+                Pertanyaan <em class="serif-accent">aneh</em> yang cara kerjanya nyata.
+              </h2>
+            </div>
+            <p class="section-lead">
+              Tap salah satu kartu di bawah buat buka catatan singkatnya. Semua berangkat dari
+              pertanyaan yang ada di bio YouTube @mfzanID.
+            </p>
           </div>
+
+          <div
+            id="topic-filter-bar"
+            class="filter-bar reveal-up"
+            role="toolbar"
+            aria-label="Filter bidang topik"
+          ></div>
+
+          <div id="topic-cards-grid" class="topic-cards-grid"></div>
         </div>
       </section>
 
       <section id="cerita" class="cerita-section">
         <div class="container">
-          <div class="cerita-header">
+          <div class="cerita-header reveal-up">
             <div class="cerita-heading-col">
               <p class="eyebrow">
-                <span class="eyebrow-dot" aria-hidden="true"></span>
-                <span>CHANNEL KAMI</span>
+                <span class="eyebrow-code">02</span>
+                <span>ARSIP EPISODE</span>
               </p>
-              <h2 class="section-title">Mulai dari dua episode ini.</h2>
+              <h2 class="section-title">
+                Mulai dari <em class="serif-accent">dua</em> episode ini.
+              </h2>
               <p class="section-lead">
-                Cerita pendek seputar pertanian, peternakan, perikanan, dan perkebunan. Episode baru
-                di YouTube @mfzanID otomatis menyusul ke daftar ini.
+                Episode baru di YouTube @mfzanID otomatis nyusul ke daftar ini bareng jumlah
+                tayangannya.
               </p>
             </div>
 
             <div class="cerita-stats-col">
               <div class="stats-cards">
                 <div class="stat-card">
-                  <span class="stat-label">Tayangan seri ini di YouTube</span>
-                  <strong id="stat-series-views" class="stat-value">3,6 Jt+</strong>
+                  <span class="stat-label">Tayangan seri</span>
+                  <strong id="stat-series-views" class="stat-value" data-count-target="3604900"
+                    >3,6 Jt+</strong
+                  >
                 </div>
                 <div class="stat-card">
-                  <span class="stat-label">Subscriber @mfzanID</span>
-                  <strong id="stat-subscribers" class="stat-value">3,19 Rb+</strong>
+                  <span class="stat-label">Subscriber</span>
+                  <strong id="stat-subscribers" class="stat-value" data-count-target="3190"
+                    >3,19 Rb+</strong
+                  >
                 </div>
               </div>
               <p id="stat-footnote" class="stats-footnote">
@@ -134,9 +279,9 @@
 
           <div
             id="category-filters"
-            class="filter-bar"
+            class="filter-bar reveal-up"
             role="toolbar"
-            aria-label="Filter topik cerita"
+            aria-label="Filter kategori episode"
           ></div>
 
           <div id="episode-grid" class="episode-grid"></div>
@@ -144,42 +289,82 @@
       </section>
 
       <section id="kreator" class="kreator-section">
-        <div class="container kreator-container">
+        <div class="container">
           <div class="kreator-grid">
-            <div class="kreator-copy">
-              <p class="eyebrow">
-                <span class="eyebrow-dot" aria-hidden="true"></span>
-                <span>DI BALIK LAYAR</span>
-              </p>
-              <h2 class="section-title">Otak manusia, tangan kode.</h2>
-              <p class="kreator-paragraph">
-                mfzanID dikerjakan oleh <strong>Diky Muhamad Fauzan</strong>. Alih-alih memakai
-                generator video mentah yang hasilnya sering melantur, setiap adegan animasi 3D di
-                sini disusun berbasis kode memakai <strong>Remotion + Three.js</strong>.
-              </p>
-              <p class="kreator-paragraph">
-                Untuk menjaga cerita tetap rapi, Diky memisahkan dokumen brief Markdown khusus untuk
-                aturan naskah, fokus topik lapangan, hingga sudut kamera. AI dipakai sebatas asisten
-                produksi yang patuh pada catatan tersebut, bukan pengganti riset maupun pengarah
-                cerita.
-              </p>
+            <div class="portrait-column reveal-up">
+              <div class="terminal-window">
+                <div class="terminal-bar">
+                  <div class="terminal-dots" aria-hidden="true">
+                    <span class="tdot tdot-red"></span>
+                    <span class="tdot tdot-yellow"></span>
+                    <span class="tdot tdot-green"></span>
+                  </div>
+                  <span class="terminal-title">PORTRAIT.EXE · DIKY_MFZAN</span>
+                  <span id="portrait-telemetry" class="terminal-meta">LOAD...</span>
+                </div>
 
-              <div class="kreator-chips" aria-label="Perangkat produksi">
-                <span class="chip chip-highlight">Diky Muhamad Fauzan</span>
-                <span class="chip">Remotion + Three.js</span>
-                <span class="chip">Brief Markdown</span>
+                <div class="portrait-canvas-wrap">
+                  <canvas
+                    id="hacker-portrait-canvas"
+                    class="portrait-canvas"
+                    aria-label="Potret kode ASCII interaktif wajah Diky Muhamad Fauzan"
+                  ></canvas>
+                  <div class="portrait-hint">Tap atau geser wajah buat acak kode</div>
+                </div>
+
+                <div class="portrait-controls" role="group" aria-label="Kontrol potret kode">
+                  <button
+                    type="button"
+                    id="portrait-mode-code"
+                    class="pctrl-btn is-active"
+                    aria-pressed="true"
+                  >
+                    Mode Kode
+                  </button>
+                  <button
+                    type="button"
+                    id="portrait-mode-scan"
+                    class="pctrl-btn"
+                    aria-pressed="false"
+                  >
+                    Scan Foto
+                  </button>
+                  <button type="button" id="portrait-scramble-btn" class="pctrl-btn pctrl-accent">
+                    Acak Ulang ↻
+                  </button>
+                </div>
               </div>
             </div>
 
-            <div class="kreator-stage">
-              <div class="kreator-backing" aria-hidden="true"></div>
-              <img
-                src="./media/diky-cutout.png"
-                alt="Diky Muhamad Fauzan"
-                width="446"
-                height="660"
-                class="kreator-cutout"
-              />
+            <div class="kreator-info-column reveal-up">
+              <p class="eyebrow eyebrow-light">
+                <span class="eyebrow-code eyebrow-code-dark">03</span>
+                <span>DI BALIK LAYAR</span>
+              </p>
+              <h2 class="section-title section-title-light">
+                Diky Muhamad <em class="serif-accent serif-accent-yellow">Fauzan.</em>
+              </h2>
+              <p class="kreator-lead">
+                Semua video pendek di mfzanID dibikin pakai <strong>Remotion + Three.js</strong>,
+                dibantu AI yang ngikutin catatan brief Markdown soal cerita, aturan visual, dan
+                kamera. Ide, alur, sama revisinya tetap diatur langsung.
+              </p>
+
+              <div class="workflow-box">
+                <div class="workflow-head">
+                  <span class="workflow-label">CARA 1 EPISODE DIBIKIN</span>
+                  <span class="workflow-tip">Klik tahapannya</span>
+                </div>
+
+                <div
+                  id="workflow-tabs"
+                  class="workflow-tabs"
+                  role="tablist"
+                  aria-label="Tahapan produksi episode"
+                ></div>
+
+                <div id="workflow-panel" class="workflow-panel" role="tabpanel"></div>
+              </div>
             </div>
           </div>
         </div>
@@ -187,50 +372,43 @@
 
       <section id="akun" class="akun-section">
         <div class="container">
-          <div class="akun-grid">
-            <div class="akun-copy">
-              <p class="eyebrow eyebrow-light">
-                <span class="eyebrow-dot eyebrow-dot-yellow" aria-hidden="true"></span>
-                <span>KANAL VERIFIKASI</span>
+          <div class="section-head-split reveal-up">
+            <div>
+              <p class="eyebrow">
+                <span class="eyebrow-code">04</span>
+                <span>AKUN RESMI</span>
               </p>
-              <h2 class="section-title section-title-light">Akun resmi cuma empat ini.</h2>
-              <p class="akun-lead">
-                Semua video pendek mfzanID hanya tayang lewat empat akun resmi berikut. Bila ada
-                akun lain dengan nama serupa atau mengirim pesan meminta sesuatu atas nama Diky,
-                akun tersebut bukan milik kami.
-              </p>
-              <a
-                href="https://www.youtube.com/@mfzanID"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-yellow"
-                data-channel-link
-              >
-                Buka YouTube @mfzanID
-              </a>
+              <h2 class="section-title">
+                Cuma <em class="serif-accent">empat</em> akun ini.
+              </h2>
             </div>
-
-            <div id="official-accounts-grid" class="accounts-grid"></div>
+            <p class="section-lead">
+              Video mfzanID cuma diupload di empat akun di bawah ini. Tap tombol salin kalau mau
+              nyari langsung di aplikasinya.
+            </p>
           </div>
+
+          <div id="official-accounts-grid" class="accounts-grid"></div>
         </div>
       </section>
 
       <section id="faq" class="faq-section">
         <div class="container">
           <div class="faq-grid">
-            <div class="faq-intro">
+            <div class="faq-intro reveal-up">
               <p class="eyebrow">
-                <span class="eyebrow-dot" aria-hidden="true"></span>
+                <span class="eyebrow-code">05</span>
                 <span>TANYA JAWAB</span>
               </p>
-              <h2 class="section-title">Masih penasaran?</h2>
+              <h2 class="section-title">
+                Hal yang sering <em class="serif-accent">ditanyain.</em>
+              </h2>
               <p class="section-lead">
-                Jawaban singkat seputar latar cerita, proses pembuatan animasi, dan kanal resmi
-                mfzanID.
+                Ringkasan singkat soal cerita, cara bikin animasi, dan akun resmi mfzanID.
               </p>
             </div>
 
-            <div id="faq-list" class="faq-list"></div>
+            <div id="faq-list" class="faq-list reveal-up"></div>
           </div>
         </div>
       </section>
@@ -240,13 +418,22 @@
       <div class="container">
         <div class="footer-bar">
           <a href="#top" class="brand brand-footer" aria-label="Kembali ke atas">
-            <span class="brand-mark" aria-hidden="true">
-              <span class="bm-sq bm-tl"></span>
-              <span class="bm-sq bm-tr"></span>
-              <span class="bm-sq bm-bl"></span>
-              <span class="bm-sq bm-br"></span>
-            </span>
-            <span class="brand-name">mfzanID</span>
+            <svg class="brand-logo-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path
+                d="M12 12C12 8.68629 14.6863 6 18 6H48C52.4183 6 56 9.58172 56 14C56 17.3137 53.3137 20 50 20H20C15.5817 20 12 16.4183 12 12Z"
+                fill="var(--logo-top)"
+              />
+              <path
+                d="M49.5 18.5C52.5 21.5 52.5 26.3 49.5 29.3L27.3 51.5C24.3 54.5 19.5 54.5 16.5 51.5C13.5 48.5 13.5 43.7 16.5 40.7L38.7 18.5C41.7 15.5 46.5 15.5 49.5 18.5Z"
+                fill="var(--logo-mid)"
+              />
+              <path
+                d="M33 44H50C53.3137 44 56 46.6863 56 50V52C56 55.3137 53.3137 58 50 58H33C29.6863 58 27 55.3137 27 52V50C27 46.6863 29.6863 44 33 44Z"
+                fill="#F2C230"
+              />
+              <circle cx="16" cy="31" r="6" fill="#D94E4E" />
+            </svg>
+            <span class="brand-name">mfzan<span>ID</span></span>
           </a>
 
           <nav id="footer-links" class="footer-links" aria-label="Tautan kanal resmi"></nav>

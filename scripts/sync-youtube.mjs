@@ -264,7 +264,7 @@ async function main() {
       inferCategory(`${cleanedTitle} ${descriptionText}`);
     const hook = CURATED_HOOKS[id] || prev?.hook || deriveHook(cleanedTitle);
 
-    return {
+    const episode = {
       id,
       code,
       title: cleanedTitle,
@@ -275,6 +275,10 @@ async function main() {
       publishedAt: formatMonthYearId(video?.snippet?.publishedAt),
       thumbnail: pickThumbnail(id, video?.snippet?.thumbnails, prev?.thumbnail),
     };
+    if (prev?.localVideo) {
+      episode.localVideo = prev.localVideo;
+    }
+    return episode;
   });
 
   const seriesViewsCount = episodes.reduce((sum, ep) => sum + (Number(ep.views) || 0), 0);
