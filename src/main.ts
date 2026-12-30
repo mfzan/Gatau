@@ -3,22 +3,18 @@ import {
   FALLBACK_YOUTUBE_DATA,
   FAQ_ITEMS,
   HERO_CYCLING_WORDS,
-  MARQUEE_ITEMS,
   OFFICIAL_ACCOUNTS,
-  TOPIC_CARDS,
+  SOCIAL_PLATFORM_STATS,
   loadYoutubeData,
   type EpisodeItem,
   type YoutubeFeedData,
 } from './data/site';
-import { initBtsScrollytelling } from './bts';
 import { initHackerPortrait, type PortraitController, type PortraitMode } from './portrait';
 
 let currentFeed: YoutubeFeedData = FALLBACK_YOUTUBE_DATA;
 let activeCategory = 'Semua';
-let activeTopicFilter = 'Semua';
 let activeDeckIndex = 0;
 let activeFrameKey: string | null = null;
-const openTopicIds = new Set<string>(['sapi']);
 
 let wordIndex = 0;
 let wordIntervalId: number | null = null;
@@ -38,6 +34,22 @@ function escapeHtml(value: string): string {
 
 function isMotionReduced(): boolean {
   return document.body.classList.contains('reduce-motion');
+}
+
+function formatCompactId(value: number, plus = false): string {
+  const suffix = plus ? '+' : '';
+  if (value >= 1_000_000) {
+    const scaled = (value / 1_000_000).toFixed(1).replace(/\.0$/, '').replace('.', ',');
+    return `${scaled} Jt${suffix}`;
+  }
+  if (value >= 1_000) {
+    const scaled = (value / 1_000)
+      .toFixed(1)
+      .replace(/\.0$/, '')
+      .replace('.', ',');
+    return `${scaled} Rb${suffix}`;
+  }
+  return `${Math.round(value)}${suffix}`;
 }
 
 function runFastPreloader(): void {
@@ -60,7 +72,7 @@ function runFastPreloader(): void {
   }
 
   const start = performance.now();
-  const duration = 640;
+  const duration = 620;
   let finished = false;
 
   const complete = (): void => {
@@ -76,7 +88,7 @@ function runFastPreloader(): void {
     }
     document.body.classList.remove('is-loading');
     preloader.classList.add('is-done');
-    window.setTimeout(() => preloader.remove(), 560);
+    window.setTimeout(() => preloader.remove(), 520);
   };
 
   const step = (now: number): void => {
@@ -95,13 +107,12 @@ function runFastPreloader(): void {
     if (t < 1) {
       window.requestAnimationFrame(step);
     } else {
-      window.setTimeout(complete, 90);
+      window.setTimeout(complete, 80);
     }
   };
 
   window.requestAnimationFrame(step);
-  // Failsafe so preloader can never block the page
-  window.setTimeout(complete, 1300);
+  window.setTimeout(complete, 1250);
 }
 
 function playTriangleSvg(): string {
@@ -120,23 +131,6 @@ function platformIconSvg(platform: string): string {
     return `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.2 3h-3.1v12.4a2.6 2.6 0 1 1-1.8-2.5V9.7a5.7 5.7 0 1 0 4.9 5.6V9.2a7.3 7.3 0 0 0 4.3 1.4V7.5c-1.1 0-2.2-.6-2.9-1.7z"/></svg>`;
   }
   return `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6h1.7V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.3v2.3H7.5v3.2h2.7V21h3.3z"/></svg>`;
-}
-
-function formatCompactAnimated(value: number, subDecimals = false): string {
-  if (value >= 1_000_000) {
-    const scaled = (value / 1_000_000).toFixed(1).replace(/\.0$/, '').replace('.', ',');
-    return `${scaled} Jt+`;
-  }
-  if (value >= 1_000) {
-    const dec = subDecimals && value < 10_000 ? 2 : 1;
-    const scaled = (value / 1_000)
-      .toFixed(dec)
-      .replace(/\.0+$/, '')
-      .replace(/(\.\d*[1-9])0+$/, '$1')
-      .replace('.', ',');
-    return `${scaled} Rb+`;
-  }
-  return `${Math.round(value)}+`;
 }
 
 function closeActivePlayer(restoreFocus = false): void {
@@ -253,10 +247,7 @@ function renderVideoFrame(
 ): string {
   const frameKey = `${scope}-${ep.id}`;
   const circleClass =
-    playButtonVariant === 'yellow'
-      ? 'play-circle play-circle-yellow'
-      : 'play-circle play-circle-paper';
-  const sourceLabel = ep.localVideo ? 'MP4 · Langsung Putar' : `${ep.code} · Putar`;
+    playButtonVariant === 'yellow' ? 'play-circle play-circle-yellow' : 'play-circle';
 
   return `
     <div
@@ -281,7 +272,6 @@ function renderVideoFrame(
         <span class="${circleClass}" aria-hidden="true">
           ${playTriangleSvg()}
         </span>
-        <span class="video-source-badge">${escapeHtml(sourceLabel)}</span>
       </button>
     </div>
   `;
@@ -327,7 +317,7 @@ function renderHeroDeck(data: YoutubeFeedData): void {
       ${renderVideoFrame(currentEp, 'hero', 'yellow')}
       <div class="deck-caption">
         <p class="deck-caption-title">${escapeHtml(currentEp.title)}</p>
-        <span class="deck-views-pill">${escapeHtml(currentEp.viewsFormatted)}</span>
+        <span class="deck-views-text">${escapeHtml(currentEp.viewsFormatted)}</span>
       </div>
     </article>
   `;
@@ -348,92 +338,14 @@ function bindDeckTilt(): void {
     const rect = card.getBoundingClientRect();
     const px = (event.clientX - rect.left) / rect.width - 0.5;
     const py = (event.clientY - rect.top) / rect.height - 0.5;
-    card.style.setProperty('--rx', `${(-py * 7).toFixed(2)}deg`);
-    card.style.setProperty('--ry', `${(px * 8).toFixed(2)}deg`);
+    card.style.setProperty('--rx', `${(-py * 6).toFixed(2)}deg`);
+    card.style.setProperty('--ry', `${(px * 7).toFixed(2)}deg`);
   });
 
   card.addEventListener('pointerleave', () => {
     card.style.setProperty('--rx', '0deg');
     card.style.setProperty('--ry', '0deg');
   });
-}
-
-function renderMarquee(): void {
-  const track = document.getElementById('marquee-track');
-  if (!track) {
-    return;
-  }
-  const groupHtml = `
-    <div class="marquee-group">
-      ${MARQUEE_ITEMS.map(
-        (label) =>
-          `<span class="marquee-item"><span>${escapeHtml(label)}</span><span class="marquee-dot"></span></span>`,
-      ).join('')}
-    </div>
-  `;
-  track.innerHTML = `${groupHtml}${groupHtml}`;
-}
-
-function renderTopicFilters(): void {
-  const bar = document.getElementById('topic-filter-bar');
-  if (!bar) {
-    return;
-  }
-  const cats = ['Semua', 'Pertanian', 'Peternakan', 'Perikanan', 'Perkebunan'];
-  bar.innerHTML = cats
-    .map((cat) => {
-      const count =
-        cat === 'Semua'
-          ? TOPIC_CARDS.length
-          : TOPIC_CARDS.filter((item) => item.category === cat).length;
-      const isActive = cat === activeTopicFilter;
-      return `
-        <button
-          type="button"
-          class="filter-pill${isActive ? ' is-active' : ''}"
-          data-topic-filter="${escapeHtml(cat)}"
-          aria-pressed="${isActive ? 'true' : 'false'}"
-        >
-          <span>${escapeHtml(cat)}</span>
-          <span class="filter-count">${count}</span>
-        </button>
-      `;
-    })
-    .join('');
-}
-
-function renderTopicCards(): void {
-  const grid = document.getElementById('topic-cards-grid');
-  if (!grid) {
-    return;
-  }
-  const visible =
-    activeTopicFilter === 'Semua'
-      ? TOPIC_CARDS
-      : TOPIC_CARDS.filter((item) => item.category === activeTopicFilter);
-
-  grid.innerHTML = visible
-    .map((item) => {
-      const isOpen = openTopicIds.has(item.id);
-      return `
-        <button
-          type="button"
-          class="topic-card${isOpen ? ' is-open' : ''}"
-          data-topic-card="${escapeHtml(item.id)}"
-          aria-expanded="${isOpen ? 'true' : 'false'}"
-        >
-          <div class="topic-card-top">
-            <span class="topic-cat-badge">${escapeHtml(item.category)}</span>
-            <span class="topic-flip-hint">${isOpen ? 'Tutup catatan ×' : 'Tap buat buka →'}</span>
-          </div>
-          <h3 class="topic-question">${escapeHtml(item.question)}</h3>
-          <p class="topic-clue">${escapeHtml(item.clue)}</p>
-          <p class="topic-reveal">${escapeHtml(item.reveal)}</p>
-          <span class="topic-source">${escapeHtml(item.tag)}</span>
-        </button>
-      `;
-    })
-    .join('');
 }
 
 function getCategoryCounts(episodes: EpisodeItem[]): Array<{ label: string; count: number }> {
@@ -457,6 +369,14 @@ function renderCategoryFilters(data: YoutubeFeedData): void {
   }
 
   const categories = getCategoryCounts(data.episodes);
+  if (categories.length <= 2) {
+    bar.hidden = true;
+    bar.innerHTML = '';
+    activeCategory = 'Semua';
+    return;
+  }
+
+  bar.hidden = false;
   if (!categories.some((cat) => cat.label === activeCategory)) {
     activeCategory = 'Semua';
   }
@@ -471,8 +391,7 @@ function renderCategoryFilters(data: YoutubeFeedData): void {
           data-filter-category="${escapeHtml(cat.label)}"
           aria-pressed="${isActive ? 'true' : 'false'}"
         >
-          <span>${escapeHtml(cat.label)}</span>
-          <span class="filter-count">${cat.count}</span>
+          ${escapeHtml(cat.label)} (${cat.count})
         </button>
       `;
     })
@@ -481,13 +400,11 @@ function renderCategoryFilters(data: YoutubeFeedData): void {
 
 function renderUpcomingSlot(channelUrl: string): string {
   return `
-    <aside class="upcoming-card" aria-label="Info episode berikutnya">
+    <aside class="upcoming-slot" aria-label="Info episode berikutnya">
       <div>
-        <span class="upcoming-tag">Episode berikutnya</span>
-        <h3 class="upcoming-title">Episode baru masuk otomatis.</h3>
+        <h3 class="upcoming-title">Episode berikutnya</h3>
         <p class="upcoming-desc">
-          Tiap video pendek baru tayang di YouTube @mfzanID, daftar ini ikut ke-update sendiri
-          bareng jumlah tayangannya.
+          Episode baru yang tayang di YouTube @mfzanID nanti nyusul ke daftar ini.
         </p>
       </div>
       <a
@@ -496,8 +413,7 @@ function renderUpcomingSlot(channelUrl: string): string {
         rel="noopener noreferrer"
         class="upcoming-link"
       >
-        <span>Lihat YouTube @mfzanID</span>
-        <span aria-hidden="true">↗</span>
+        Lihat YouTube @mfzanID ↗
       </a>
     </aside>
   `;
@@ -525,11 +441,8 @@ function renderEpisodeGrid(data: YoutubeFeedData): void {
           ${renderVideoFrame(ep, 'grid', 'paper')}
           <div class="episode-body">
             <div class="episode-meta">
-              <span class="episode-meta-left">
-                <span class="episode-badge">${escapeHtml(ep.code)}</span>
-                <span class="episode-cat">${escapeHtml(ep.category)}</span>
-              </span>
-              <span class="episode-views">${escapeHtml(ep.viewsFormatted)}</span>
+              <span class="episode-code">${escapeHtml(ep.code)} · ${escapeHtml(ep.category)}</span>
+              <span>${escapeHtml(ep.viewsFormatted)}</span>
             </div>
             <h3 class="episode-title">${escapeHtml(ep.title)}</h3>
           </div>
@@ -544,35 +457,49 @@ function renderEpisodeGrid(data: YoutubeFeedData): void {
     : cardsHtml;
 }
 
+function getCombinedTotalViews(data: YoutubeFeedData): number {
+  return data.seriesViewsCount + SOCIAL_PLATFORM_STATS.igViews + SOCIAL_PLATFORM_STATS.fbViews;
+}
+
 function updateStatsAndChannelLinks(data: YoutubeFeedData): void {
-  const pillStat = document.getElementById('hero-pill-stat');
-  if (pillStat) {
-    pillStat.textContent = `${data.seriesViewsFormatted} tayangan`;
+  const totalEl = document.getElementById('stat-total-views');
+  if (totalEl) {
+    totalEl.textContent = formatCompactId(getCombinedTotalViews(data), true);
   }
 
-  const heroViews = document.getElementById('hero-metric-views');
-  if (heroViews) {
-    heroViews.textContent = data.seriesViewsFormatted;
+  const ytViewsEl = document.getElementById('stat-yt-views');
+  if (ytViewsEl) {
+    ytViewsEl.textContent = data.seriesViewsFormatted;
   }
 
-  const heroSubs = document.getElementById('hero-metric-subs');
-  if (heroSubs) {
-    heroSubs.textContent = data.subscriberFormatted;
+  const ytSubsEl = document.getElementById('stat-yt-subs');
+  if (ytSubsEl) {
+    ytSubsEl.textContent = `YouTube · ${data.subscriberFormatted} subscriber`;
   }
 
-  const viewsEl = document.getElementById('stat-series-views');
-  if (viewsEl) {
-    viewsEl.textContent = data.seriesViewsFormatted;
+  const igViewsEl = document.getElementById('stat-ig-views');
+  if (igViewsEl) {
+    igViewsEl.textContent = SOCIAL_PLATFORM_STATS.igViewsFormatted;
   }
 
-  const subsEl = document.getElementById('stat-subscribers');
-  if (subsEl) {
-    subsEl.textContent = data.subscriberFormatted;
+  const igSubsEl = document.getElementById('stat-ig-subs');
+  if (igSubsEl) {
+    igSubsEl.textContent = `Instagram · ${SOCIAL_PLATFORM_STATS.igFollowersFormatted}`;
+  }
+
+  const fbViewsEl = document.getElementById('stat-fb-views');
+  if (fbViewsEl) {
+    fbViewsEl.textContent = SOCIAL_PLATFORM_STATS.fbViewsFormatted;
+  }
+
+  const fbSubsEl = document.getElementById('stat-fb-subs');
+  if (fbSubsEl) {
+    fbSubsEl.textContent = `Facebook · ${SOCIAL_PLATFORM_STATS.fbFollowersFormatted}`;
   }
 
   const footnoteEl = document.getElementById('stat-footnote');
   if (footnoteEl) {
-    footnoteEl.textContent = `Data YouTube ${data.channelHandle}, tercatat hingga ${data.updatedAt}.`;
+    footnoteEl.textContent = `Data ${data.episodeCount} episode terbaru per ${data.updatedAt}.`;
   }
 
   document.querySelectorAll<HTMLAnchorElement>('[data-channel-link]').forEach((anchor) => {
@@ -581,8 +508,8 @@ function updateStatsAndChannelLinks(data: YoutubeFeedData): void {
 }
 
 function setupStatsCountUp(): void {
-  const section = document.getElementById('cerita');
-  if (!section) {
+  const strip = document.querySelector<HTMLElement>('.stats-strip');
+  if (!strip) {
     return;
   }
 
@@ -594,24 +521,37 @@ function setupStatsCountUp(): void {
       statsAnimated = true;
       observer.disconnect();
 
-      const viewsEl = document.getElementById('stat-series-views');
-      const subsEl = document.getElementById('stat-subscribers');
-      const viewsTarget = currentFeed.seriesViewsCount;
-      const subsTarget = currentFeed.subscriberCount;
+      const totalEl = document.getElementById('stat-total-views');
+      const ytEl = document.getElementById('stat-yt-views');
+      const igEl = document.getElementById('stat-ig-views');
+      const fbEl = document.getElementById('stat-fb-views');
+
+      const totalTarget = getCombinedTotalViews(currentFeed);
+      const ytTarget = currentFeed.seriesViewsCount;
+      const igTarget = SOCIAL_PLATFORM_STATS.igViews;
+      const fbTarget = SOCIAL_PLATFORM_STATS.fbViews;
 
       const start = performance.now();
-      const duration = 820;
+      const duration = 760;
 
       const tick = (now: number): void => {
         const t = Math.min(1, (now - start) / duration);
         const eased = 1 - Math.pow(1 - t, 3);
-        if (viewsEl) {
-          viewsEl.textContent =
-            t < 1 ? formatCompactAnimated(viewsTarget * eased, false) : currentFeed.seriesViewsFormatted;
+        if (totalEl) {
+          totalEl.textContent =
+            t < 1 ? formatCompactId(totalTarget * eased, true) : formatCompactId(totalTarget, true);
         }
-        if (subsEl) {
-          subsEl.textContent =
-            t < 1 ? formatCompactAnimated(subsTarget * eased, true) : currentFeed.subscriberFormatted;
+        if (ytEl) {
+          ytEl.textContent =
+            t < 1 ? formatCompactId(ytTarget * eased, true) : currentFeed.seriesViewsFormatted;
+        }
+        if (igEl) {
+          igEl.textContent =
+            t < 1 ? formatCompactId(igTarget * eased, false) : SOCIAL_PLATFORM_STATS.igViewsFormatted;
+        }
+        if (fbEl) {
+          fbEl.textContent =
+            t < 1 ? formatCompactId(fbTarget * eased, false) : SOCIAL_PLATFORM_STATS.fbViewsFormatted;
         }
         if (t < 1) {
           window.requestAnimationFrame(tick);
@@ -621,35 +561,27 @@ function setupStatsCountUp(): void {
     },
     { threshold: 0.25 },
   );
-  observer.observe(section);
+  observer.observe(strip);
 }
 
 function renderOfficialAccounts(): void {
-  const grid = document.getElementById('official-accounts-grid');
-  if (!grid) {
+  const list = document.getElementById('official-accounts-list');
+  if (!list) {
     return;
   }
 
-  grid.innerHTML = OFFICIAL_ACCOUNTS.map(
+  list.innerHTML = OFFICIAL_ACCOUNTS.map(
     (acc) => `
-      <article class="account-card">
-        <div>
-          <div class="account-platform-row">
-            <span class="account-icon">${platformIconSvg(acc.platform)}</span>
-            <span>${escapeHtml(acc.platform)}</span>
-          </div>
-          <div class="account-handle">${escapeHtml(acc.handle)}</div>
-          <p class="account-note">${escapeHtml(acc.note)}</p>
+      <div class="account-row">
+        <span class="account-platform">
+          ${platformIconSvg(acc.platform)}
+          <span>${escapeHtml(acc.platform)}</span>
+        </span>
+        <div class="account-identity">
+          <span class="account-handle">${escapeHtml(acc.handle)}</span>
+          <span class="account-note">${escapeHtml(acc.note)}</span>
         </div>
         <div class="account-actions">
-          <a
-            href="${escapeHtml(acc.url)}"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="account-visit"
-          >
-            Buka ↗
-          </a>
           <button
             type="button"
             class="account-copy-btn"
@@ -658,8 +590,16 @@ function renderOfficialAccounts(): void {
           >
             Salin
           </button>
+          <a
+            href="${escapeHtml(acc.url)}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="account-visit"
+          >
+            Buka ↗
+          </a>
         </div>
-      </article>
+      </div>
     `,
   ).join('');
 }
@@ -702,11 +642,10 @@ function renderFooterLinks(): void {
 
 function setupPortraitStudio(): void {
   const canvas = document.getElementById('hacker-portrait-canvas') as HTMLCanvasElement | null;
-  const telemetry = document.getElementById('portrait-telemetry');
   const btnCode = document.getElementById('portrait-mode-code');
   const btnScan = document.getElementById('portrait-mode-scan');
   const btnScramble = document.getElementById('portrait-scramble-btn');
-  const hintEl = document.querySelector<HTMLElement>('.portrait-hint');
+  const hintEl = document.getElementById('portrait-hint');
 
   if (!canvas) {
     return;
@@ -732,11 +671,6 @@ function setupPortraitStudio(): void {
   portraitController = initHackerPortrait({
     canvas,
     imageSrc: './media/diky-cutout.png',
-    onReady: (count) => {
-      if (telemetry) {
-        telemetry.textContent = `${count} GLYPH`;
-      }
-    },
     onModeChange: syncModeButtons,
   });
 
@@ -792,7 +726,7 @@ function setupMobileMenu(): void {
   });
 
   window.addEventListener('resize', () => {
-    if (window.innerWidth > 860 && !drawer.hidden) {
+    if (window.innerWidth > 780 && !drawer.hidden) {
       setOpen(false);
     }
   });
@@ -816,7 +750,7 @@ function setupScrollChrome(): void {
     if (!navSlider || !navEl) {
       return;
     }
-    if (!activeLink || window.innerWidth <= 860) {
+    if (!activeLink || window.innerWidth <= 780) {
       navSlider.classList.remove('is-ready');
       return;
     }
@@ -837,7 +771,6 @@ function setupScrollChrome(): void {
       progressBar.style.width = `${pct.toFixed(1)}%`;
     }
 
-    // Smart auto-hide floating pill navbar on downward scroll, reveal on upward scroll
     if (header) {
       const drawerOpen = drawer && !drawer.hidden;
       const delta = currentY - lastScrollY;
@@ -851,11 +784,10 @@ function setupScrollChrome(): void {
     }
     lastScrollY = currentY;
 
-    // Subtle Hero Scroll-Shrink on episode deck
     if (heroDeckShell && !isMotionReduced() && !activeFrameKey?.startsWith('hero-')) {
       const progress = Math.max(0, Math.min(1, currentY / 520));
-      const scale = 1 - progress * 0.065;
-      const shiftY = progress * 18;
+      const scale = 1 - progress * 0.06;
+      const shiftY = progress * 16;
       heroDeckShell.style.setProperty('--hero-scale', scale.toFixed(4));
       heroDeckShell.style.setProperty('--hero-shift', `${shiftY.toFixed(1)}px`);
     } else if (heroDeckShell) {
@@ -863,7 +795,6 @@ function setupScrollChrome(): void {
       heroDeckShell.style.setProperty('--hero-shift', '0px');
     }
 
-    // Active section + sliding nav pill
     let currentId = '';
     const offset = currentY + 190;
     for (const id of sectionIds) {
@@ -886,18 +817,6 @@ function setupScrollChrome(): void {
   window.addEventListener('scroll', updateScroll, { passive: true });
   window.addEventListener('resize', updateScroll, { passive: true });
   updateScroll();
-
-  document.addEventListener(
-    'pointermove',
-    (event) => {
-      if (isMotionReduced() || event.pointerType === 'touch') {
-        return;
-      }
-      document.documentElement.style.setProperty('--mx', `${event.clientX}px`);
-      document.documentElement.style.setProperty('--my', `${event.clientY}px`);
-    },
-    { passive: true },
-  );
 }
 
 function setupRevealObserver(): void {
@@ -1062,31 +981,6 @@ function bindDelegatedEvents(): void {
       return;
     }
 
-    const topicFilterBtn = target.closest<HTMLButtonElement>('[data-topic-filter]');
-    if (topicFilterBtn) {
-      const nextCat = topicFilterBtn.dataset.topicFilter;
-      if (nextCat && nextCat !== activeTopicFilter) {
-        activeTopicFilter = nextCat;
-        renderTopicFilters();
-        renderTopicCards();
-      }
-      return;
-    }
-
-    const topicCardBtn = target.closest<HTMLButtonElement>('[data-topic-card]');
-    if (topicCardBtn) {
-      const cardId = topicCardBtn.dataset.topicCard;
-      if (cardId) {
-        if (openTopicIds.has(cardId)) {
-          openTopicIds.delete(cardId);
-        } else {
-          openTopicIds.add(cardId);
-        }
-        renderTopicCards();
-      }
-      return;
-    }
-
     const filterBtn = target.closest<HTMLButtonElement>('[data-filter-category]');
     if (filterBtn) {
       const nextCat = filterBtn.dataset.filterCategory;
@@ -1109,13 +1003,13 @@ function bindDelegatedEvents(): void {
       if (copied) {
         copyBtn.textContent = 'Tersalin';
         copyBtn.classList.add('is-copied');
-        showToast(`Handle ${platform} (${handle}) berhasil disalin.`);
+        showToast(`${platform} (${handle}) disalin.`);
         window.setTimeout(() => {
           copyBtn.textContent = 'Salin';
           copyBtn.classList.remove('is-copied');
         }, 1800);
       } else {
-        showToast(`Handle ${platform}: ${handle}`);
+        showToast(`${platform}: ${handle}`);
       }
     }
   });
@@ -1159,12 +1053,8 @@ async function init(): Promise<void> {
   runFastPreloader();
   updateStatsAndChannelLinks(currentFeed);
   renderHeroDeck(currentFeed);
-  renderMarquee();
-  renderTopicFilters();
-  renderTopicCards();
   renderCategoryFilters(currentFeed);
   renderEpisodeGrid(currentFeed);
-  initBtsScrollytelling();
   renderOfficialAccounts();
   renderFaq();
   renderFooterLinks();

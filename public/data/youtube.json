@@ -1,12 +1,12 @@
 {
   "channelHandle": "@mfzanID",
   "channelUrl": "https://www.youtube.com/@mfzanID",
-  "subscriberCount": 3190,
-  "subscriberFormatted": "3,19 Rb+",
-  "seriesViewsCount": 3604900,
-  "seriesViewsFormatted": "3,6 Jt+",
+  "subscriberCount": 6000,
+  "subscriberFormatted": "6 Rb",
+  "seriesViewsCount": 7734000,
+  "seriesViewsFormatted": "7,7 Jt+",
   "episodeCount": 2,
-  "updatedAt": "28 Des 2026",
+  "updatedAt": "30 Des 2026",
   "blacklistedIds": [
     "18Ddhgt3TNI",
     "hte6JoyX55o"
@@ -18,8 +18,8 @@
       "title": "Ngupas Nanas, Kok Minta Dibayar Pakai Kepalanya?",
       "hook": "Upahnya kepala nanas?",
       "category": "Perkebunan",
-      "views": 3600000,
-      "viewsFormatted": "3,6 Jt tayangan",
+      "views": 7000000,
+      "viewsFormatted": "7 Jt di YouTube",
       "publishedAt": "Des 2026",
       "thumbnail": "./media/ep001.jpg"
     },
@@ -29,8 +29,8 @@
       "title": "Baru Petik Dua Alpukat, Kok Udah Mau Pulang?",
       "hook": "Petik dua doang?!",
       "category": "Perkebunan",
-      "views": 4900,
-      "viewsFormatted": "4,9 Rb tayangan",
+      "views": 734000,
+      "viewsFormatted": "734 Rb di YouTube",
       "publishedAt": "Des 2026",
       "thumbnail": "./media/ep002.jpg"
     }

@@ -276,26 +276,11 @@ export function initHackerPortrait(options: {
     ctx.save();
     ctx.scale(dpr, dpr);
 
-    // Deep obsidian-pine terminal canvas
-    ctx.fillStyle = '#0B110E';
+    // Match dark studio surface seamlessly (frameless look)
+    ctx.fillStyle = '#0D120F';
     ctx.fillRect(0, 0, width, height);
 
-    // Subtle blueprint grid lines
-    ctx.strokeStyle = 'rgba(82, 183, 136, 0.06)';
-    ctx.lineWidth = 1;
-    const gridStep = 28;
-    ctx.beginPath();
-    for (let gx = gridStep; gx < width; gx += gridStep) {
-      ctx.moveTo(gx, 0);
-      ctx.lineTo(gx, height);
-    }
-    for (let gy = gridStep; gy < height; gy += gridStep) {
-      ctx.moveTo(0, gy);
-      ctx.lineTo(width, gy);
-    }
-    ctx.stroke();
-
-    // Subtle radial spotlight behind Diky's head
+    // Subtle radial spotlight behind Diky's portrait
     const glow = ctx.createRadialGradient(
       width * 0.5,
       height * 0.44,
@@ -304,8 +289,8 @@ export function initHackerPortrait(options: {
       height * 0.5,
       Math.max(width, height) * 0.62,
     );
-    glow.addColorStop(0, 'rgba(45, 106, 79, 0.24)');
-    glow.addColorStop(1, 'rgba(11, 17, 14, 0)');
+    glow.addColorStop(0, 'rgba(45, 106, 79, 0.22)');
+    glow.addColorStop(1, 'rgba(13, 18, 15, 0)');
     ctx.fillStyle = glow;
     ctx.fillRect(0, 0, width, height);
 
