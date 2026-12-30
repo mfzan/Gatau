@@ -6,18 +6,17 @@ import {
   MARQUEE_ITEMS,
   OFFICIAL_ACCOUNTS,
   TOPIC_CARDS,
-  WORKFLOW_STEPS,
   loadYoutubeData,
   type EpisodeItem,
   type YoutubeFeedData,
 } from './data/site';
+import { initBtsScrollytelling } from './bts';
 import { initHackerPortrait, type PortraitController, type PortraitMode } from './portrait';
 
 let currentFeed: YoutubeFeedData = FALLBACK_YOUTUBE_DATA;
 let activeCategory = 'Semua';
 let activeTopicFilter = 'Semua';
 let activeDeckIndex = 0;
-let activeWorkflowIndex = 0;
 let activeFrameKey: string | null = null;
 const openTopicIds = new Set<string>(['sapi']);
 
@@ -39,6 +38,70 @@ function escapeHtml(value: string): string {
 
 function isMotionReduced(): boolean {
   return document.body.classList.contains('reduce-motion');
+}
+
+function runFastPreloader(): void {
+  const preloader = document.getElementById('site-preloader');
+  const fill = document.getElementById('preloader-bar-fill');
+  const pctEl = document.getElementById('preloader-pct');
+
+  if (!preloader) {
+    document.body.classList.remove('is-loading');
+    return;
+  }
+
+  const prefersReduced =
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced || isMotionReduced()) {
+    preloader.classList.add('is-done');
+    document.body.classList.remove('is-loading');
+    window.setTimeout(() => preloader.remove(), 50);
+    return;
+  }
+
+  const start = performance.now();
+  const duration = 640;
+  let finished = false;
+
+  const complete = (): void => {
+    if (finished) {
+      return;
+    }
+    finished = true;
+    if (fill) {
+      fill.style.width = '100%';
+    }
+    if (pctEl) {
+      pctEl.textContent = '100%';
+    }
+    document.body.classList.remove('is-loading');
+    preloader.classList.add('is-done');
+    window.setTimeout(() => preloader.remove(), 560);
+  };
+
+  const step = (now: number): void => {
+    if (finished) {
+      return;
+    }
+    const t = Math.min(1, (now - start) / duration);
+    const eased = 1 - Math.pow(1 - t, 3);
+    const pct = Math.round(eased * 100);
+    if (fill) {
+      fill.style.width = `${pct}%`;
+    }
+    if (pctEl) {
+      pctEl.textContent = `${pct}%`;
+    }
+    if (t < 1) {
+      window.requestAnimationFrame(step);
+    } else {
+      window.setTimeout(complete, 90);
+    }
+  };
+
+  window.requestAnimationFrame(step);
+  // Failsafe so preloader can never block the page
+  window.setTimeout(complete, 1300);
 }
 
 function playTriangleSvg(): string {
@@ -481,41 +544,6 @@ function renderEpisodeGrid(data: YoutubeFeedData): void {
     : cardsHtml;
 }
 
-function renderWorkflow(): void {
-  const tabsEl = document.getElementById('workflow-tabs');
-  const panelEl = document.getElementById('workflow-panel');
-  if (!tabsEl || !panelEl) {
-    return;
-  }
-
-  const step = WORKFLOW_STEPS[activeWorkflowIndex] || WORKFLOW_STEPS[0];
-
-  tabsEl.innerHTML = WORKFLOW_STEPS.map((item, idx) => {
-    const isActive = idx === activeWorkflowIndex;
-    return `
-      <button
-        type="button"
-        class="workflow-tab${isActive ? ' is-active' : ''}"
-        role="tab"
-        aria-selected="${isActive ? 'true' : 'false'}"
-        data-workflow-index="${idx}"
-      >
-        <span class="workflow-tab-num">${escapeHtml(item.code)}</span>
-        <span class="workflow-tab-label">${escapeHtml(item.label)}</span>
-      </button>
-    `;
-  }).join('');
-
-  panelEl.innerHTML = `
-    <h3 class="workflow-step-title">${escapeHtml(step.title)}</h3>
-    <p class="workflow-step-summary">${escapeHtml(step.summary)}</p>
-    <div class="workflow-code-box">
-      <div class="workflow-code-head">${escapeHtml(step.previewTitle)}</div>
-      <pre class="workflow-code-lines">${escapeHtml(step.previewLines.join('\n'))}</pre>
-    </div>
-  `;
-}
-
 function updateStatsAndChannelLinks(data: YoutubeFeedData): void {
   const pillStat = document.getElementById('hero-pill-stat');
   if (pillStat) {
@@ -534,13 +562,11 @@ function updateStatsAndChannelLinks(data: YoutubeFeedData): void {
 
   const viewsEl = document.getElementById('stat-series-views');
   if (viewsEl) {
-    viewsEl.dataset.countTarget = String(data.seriesViewsCount);
     viewsEl.textContent = data.seriesViewsFormatted;
   }
 
   const subsEl = document.getElementById('stat-subscribers');
   if (subsEl) {
-    subsEl.dataset.countTarget = String(data.subscriberCount);
     subsEl.textContent = data.subscriberFormatted;
   }
 
@@ -574,7 +600,7 @@ function setupStatsCountUp(): void {
       const subsTarget = currentFeed.subscriberCount;
 
       const start = performance.now();
-      const duration = 850;
+      const duration = 820;
 
       const tick = (now: number): void => {
         const t = Math.min(1, (now - start) / duration);
@@ -680,12 +706,11 @@ function setupPortraitStudio(): void {
   const btnCode = document.getElementById('portrait-mode-code');
   const btnScan = document.getElementById('portrait-mode-scan');
   const btnScramble = document.getElementById('portrait-scramble-btn');
+  const hintEl = document.querySelector<HTMLElement>('.portrait-hint');
 
   if (!canvas) {
     return;
   }
-
-  const hintEl = document.querySelector<HTMLElement>('.portrait-hint');
 
   const syncModeButtons = (mode: PortraitMode): void => {
     if (btnCode) {
@@ -732,6 +757,7 @@ function setupMobileMenu(): void {
   const btn = document.getElementById('mobile-menu-btn');
   const label = document.getElementById('mobile-menu-label');
   const drawer = document.getElementById('mobile-drawer');
+  const header = document.getElementById('site-header');
   if (!btn || !drawer) {
     return;
   }
@@ -743,6 +769,9 @@ function setupMobileMenu(): void {
       label.textContent = open ? 'Tutup' : 'Menu';
     }
     drawer.hidden = !open;
+    if (open && header) {
+      header.classList.remove('is-hidden');
+    }
   };
 
   btn.addEventListener('click', () => {
@@ -770,37 +799,94 @@ function setupMobileMenu(): void {
 }
 
 function setupScrollChrome(): void {
+  const header = document.getElementById('site-header');
+  const drawer = document.getElementById('mobile-drawer');
   const progressBar = document.getElementById('scroll-progress');
+  const navEl = document.getElementById('site-nav');
+  const navSlider = document.getElementById('nav-slider');
+  const heroDeckShell = document.getElementById('hero-deck-shell');
   const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]'));
   const sectionIds = navLinks
     .map((el) => el.dataset.navLink || '')
     .filter((id): id is string => Boolean(id));
 
+  let lastScrollY = window.scrollY;
+
+  const moveNavSlider = (activeLink: HTMLAnchorElement | null): void => {
+    if (!navSlider || !navEl) {
+      return;
+    }
+    if (!activeLink || window.innerWidth <= 860) {
+      navSlider.classList.remove('is-ready');
+      return;
+    }
+    const navRect = navEl.getBoundingClientRect();
+    const linkRect = activeLink.getBoundingClientRect();
+    navSlider.style.width = `${linkRect.width}px`;
+    navSlider.style.transform = `translateX(${linkRect.left - navRect.left}px)`;
+    navSlider.classList.add('is-ready');
+  };
+
   const updateScroll = (): void => {
+    const currentY = window.scrollY;
     const doc = document.documentElement;
     const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
-    const pct = Math.max(0, Math.min(100, (window.scrollY / maxScroll) * 100));
+    const pct = Math.max(0, Math.min(100, (currentY / maxScroll) * 100));
+
     if (progressBar) {
       progressBar.style.width = `${pct.toFixed(1)}%`;
     }
 
+    // Smart auto-hide floating pill navbar on downward scroll, reveal on upward scroll
+    if (header) {
+      const drawerOpen = drawer && !drawer.hidden;
+      const delta = currentY - lastScrollY;
+      if (currentY < 110 || drawerOpen) {
+        header.classList.remove('is-hidden');
+      } else if (delta > 8) {
+        header.classList.add('is-hidden');
+      } else if (delta < -6) {
+        header.classList.remove('is-hidden');
+      }
+    }
+    lastScrollY = currentY;
+
+    // Subtle Hero Scroll-Shrink on episode deck
+    if (heroDeckShell && !isMotionReduced() && !activeFrameKey?.startsWith('hero-')) {
+      const progress = Math.max(0, Math.min(1, currentY / 520));
+      const scale = 1 - progress * 0.065;
+      const shiftY = progress * 18;
+      heroDeckShell.style.setProperty('--hero-scale', scale.toFixed(4));
+      heroDeckShell.style.setProperty('--hero-shift', `${shiftY.toFixed(1)}px`);
+    } else if (heroDeckShell) {
+      heroDeckShell.style.setProperty('--hero-scale', '1');
+      heroDeckShell.style.setProperty('--hero-shift', '0px');
+    }
+
+    // Active section + sliding nav pill
     let currentId = '';
-    const offset = window.scrollY + 180;
+    const offset = currentY + 190;
     for (const id of sectionIds) {
       const section = document.getElementById(id);
       if (section && section.offsetTop <= offset) {
         currentId = id;
       }
     }
+    let activeLink: HTMLAnchorElement | null = null;
     for (const link of navLinks) {
-      link.classList.toggle('is-current', link.dataset.navLink === currentId);
+      const match = link.dataset.navLink === currentId;
+      link.classList.toggle('is-current', match);
+      if (match) {
+        activeLink = link;
+      }
     }
+    moveNavSlider(activeLink);
   };
 
   window.addEventListener('scroll', updateScroll, { passive: true });
+  window.addEventListener('resize', updateScroll, { passive: true });
   updateScroll();
 
-  // Desktop ambient spotlight
   document.addEventListener(
     'pointermove',
     (event) => {
@@ -1001,16 +1087,6 @@ function bindDelegatedEvents(): void {
       return;
     }
 
-    const workflowBtn = target.closest<HTMLButtonElement>('[data-workflow-index]');
-    if (workflowBtn) {
-      const nextIdx = Number(workflowBtn.dataset.workflowIndex || '0');
-      if (!Number.isNaN(nextIdx) && nextIdx !== activeWorkflowIndex) {
-        activeWorkflowIndex = nextIdx;
-        renderWorkflow();
-      }
-      return;
-    }
-
     const filterBtn = target.closest<HTMLButtonElement>('[data-filter-category]');
     if (filterBtn) {
       const nextCat = filterBtn.dataset.filterCategory;
@@ -1080,6 +1156,7 @@ function episodesSignature(data: YoutubeFeedData): string {
 }
 
 async function init(): Promise<void> {
+  runFastPreloader();
   updateStatsAndChannelLinks(currentFeed);
   renderHeroDeck(currentFeed);
   renderMarquee();
@@ -1087,7 +1164,7 @@ async function init(): Promise<void> {
   renderTopicCards();
   renderCategoryFilters(currentFeed);
   renderEpisodeGrid(currentFeed);
-  renderWorkflow();
+  initBtsScrollytelling();
   renderOfficialAccounts();
   renderFaq();
   renderFooterLinks();

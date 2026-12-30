@@ -21,11 +21,40 @@
       rel="stylesheet"
     />
   </head>
-  <body>
+  <body class="is-loading">
+    <!-- Fast Intro Preloader -->
+    <div id="site-preloader" class="preloader" aria-hidden="true">
+      <div class="preloader-inner">
+        <div class="preloader-logo-box">
+          <svg class="preloader-svg" viewBox="0 0 64 64" fill="none">
+            <path
+              d="M12 12C12 8.68629 14.6863 6 18 6H48C52.4183 6 56 9.58172 56 14C56 17.3137 53.3137 20 50 20H20C15.5817 20 12 16.4183 12 12Z"
+              fill="#2D6A4F"
+            />
+            <path
+              d="M49.5 18.5C52.5 21.5 52.5 26.3 49.5 29.3L27.3 51.5C24.3 54.5 19.5 54.5 16.5 51.5C13.5 48.5 13.5 43.7 16.5 40.7L38.7 18.5C41.7 15.5 46.5 15.5 49.5 18.5Z"
+              fill="#111714"
+            />
+            <path
+              d="M33 44H50C53.3137 44 56 46.6863 56 50V52C56 55.3137 53.3137 58 50 58H33C29.6863 58 27 55.3137 27 52V50C27 46.6863 29.6863 44 33 44Z"
+              fill="#F2C230"
+            />
+            <circle cx="16" cy="31" r="6" fill="#D94E4E" />
+          </svg>
+        </div>
+        <div class="preloader-brand">mfzan<span>ID</span></div>
+        <div class="preloader-bar-track">
+          <div id="preloader-bar-fill" class="preloader-bar-fill"></div>
+        </div>
+        <div id="preloader-pct" class="preloader-pct">0%</div>
+      </div>
+    </div>
+
     <div class="ambient-spotlight" aria-hidden="true"></div>
 
-    <header class="site-header">
-      <div class="container">
+    <!-- Smart Floating Pill Glass Navbar -->
+    <header id="site-header" class="site-header">
+      <div class="header-pill">
         <div class="header-bar">
           <a href="#top" class="brand" aria-label="mfzanID beranda">
             <svg class="brand-logo-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
@@ -46,9 +75,11 @@
             <span class="brand-name">mfzan<span>ID</span></span>
           </a>
 
-          <nav class="site-nav" aria-label="Navigasi utama">
+          <nav id="site-nav" class="site-nav" aria-label="Navigasi utama">
+            <span id="nav-slider" class="nav-slider" aria-hidden="true"></span>
             <a href="#topik" data-nav-link="topik">Topik</a>
             <a href="#cerita" data-nav-link="cerita">Episode</a>
+            <a href="#proses" data-nav-link="proses">Proses</a>
             <a href="#kreator" data-nav-link="kreator">Kreator</a>
             <a href="#akun" data-nav-link="akun">Akun</a>
             <a href="#faq" data-nav-link="faq">FAQ</a>
@@ -83,56 +114,59 @@
             </button>
           </div>
         </div>
-      </div>
 
-      <div id="mobile-drawer" class="mobile-drawer" hidden>
-        <div class="container">
-          <div class="mobile-drawer-panel">
-            <nav class="mobile-nav-list" aria-label="Menu navigasi HP">
-              <a href="#topik" class="mobile-nav-link">
-                <span class="mobile-nav-num">01</span>
-                <span>4 Topik & Tebakan</span>
-                <span class="mobile-nav-arrow" aria-hidden="true">→</span>
-              </a>
-              <a href="#cerita" class="mobile-nav-link">
-                <span class="mobile-nav-num">02</span>
-                <span>Arsip Episode</span>
-                <span class="mobile-nav-arrow" aria-hidden="true">→</span>
-              </a>
-              <a href="#kreator" class="mobile-nav-link">
-                <span class="mobile-nav-num">03</span>
-                <span>Kreator & Potret Kode</span>
-                <span class="mobile-nav-arrow" aria-hidden="true">→</span>
-              </a>
-              <a href="#akun" class="mobile-nav-link">
-                <span class="mobile-nav-num">04</span>
-                <span>Akun Resmi</span>
-                <span class="mobile-nav-arrow" aria-hidden="true">→</span>
-              </a>
-              <a href="#faq" class="mobile-nav-link">
-                <span class="mobile-nav-num">05</span>
-                <span>Tanya Jawab (FAQ)</span>
-                <span class="mobile-nav-arrow" aria-hidden="true">→</span>
-              </a>
-            </nav>
-
-            <div class="mobile-drawer-footer">
-              <a
-                href="https://www.youtube.com/@mfzanID"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-dark mobile-yt-btn"
-                data-channel-link
-              >
-                Buka YouTube @mfzanID ↗
-              </a>
-            </div>
-          </div>
+        <div class="scroll-progress-track" aria-hidden="true">
+          <div id="scroll-progress" class="scroll-progress-bar"></div>
         </div>
       </div>
 
-      <div class="scroll-progress-track" aria-hidden="true">
-        <div id="scroll-progress" class="scroll-progress-bar"></div>
+      <div id="mobile-drawer" class="mobile-drawer" hidden>
+        <div class="mobile-drawer-panel">
+          <nav class="mobile-nav-list" aria-label="Menu navigasi HP">
+            <a href="#topik" class="mobile-nav-link">
+              <span class="mobile-nav-num">01</span>
+              <span>4 Topik & Tebakan</span>
+              <span class="mobile-nav-arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="#cerita" class="mobile-nav-link">
+              <span class="mobile-nav-num">02</span>
+              <span>Arsip Episode</span>
+              <span class="mobile-nav-arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="#proses" class="mobile-nav-link">
+              <span class="mobile-nav-num">03</span>
+              <span>Cara 1 Episode Dibikin</span>
+              <span class="mobile-nav-arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="#kreator" class="mobile-nav-link">
+              <span class="mobile-nav-num">04</span>
+              <span>Kreator & Potret Kode</span>
+              <span class="mobile-nav-arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="#akun" class="mobile-nav-link">
+              <span class="mobile-nav-num">05</span>
+              <span>Akun Resmi</span>
+              <span class="mobile-nav-arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="#faq" class="mobile-nav-link">
+              <span class="mobile-nav-num">06</span>
+              <span>Tanya Jawab (FAQ)</span>
+              <span class="mobile-nav-arrow" aria-hidden="true">→</span>
+            </a>
+          </nav>
+
+          <div class="mobile-drawer-footer">
+            <a
+              href="https://www.youtube.com/@mfzanID"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-dark mobile-yt-btn"
+              data-channel-link
+            >
+              Buka YouTube @mfzanID ↗
+            </a>
+          </div>
+        </div>
       </div>
     </header>
 
@@ -191,7 +225,7 @@
             </div>
 
             <div class="hero-stage">
-              <div class="deck-shell">
+              <div id="hero-deck-shell" class="deck-shell">
                 <div class="deck-topbar">
                   <div id="deck-tabs" class="deck-tabs" role="tablist" aria-label="Pilih episode"></div>
                   <button type="button" id="deck-next-btn" class="deck-next-btn">
@@ -242,7 +276,7 @@
       <section id="cerita" class="cerita-section">
         <div class="container">
           <div class="cerita-header reveal-up">
-            <div class="cerita-heading-col">
+            <div>
               <p class="eyebrow">
                 <span class="eyebrow-code">02</span>
                 <span>ARSIP EPISODE</span>
@@ -260,15 +294,11 @@
               <div class="stats-cards">
                 <div class="stat-card">
                   <span class="stat-label">Tayangan seri</span>
-                  <strong id="stat-series-views" class="stat-value" data-count-target="3604900"
-                    >3,6 Jt+</strong
-                  >
+                  <strong id="stat-series-views" class="stat-value">3,6 Jt+</strong>
                 </div>
                 <div class="stat-card">
                   <span class="stat-label">Subscriber</span>
-                  <strong id="stat-subscribers" class="stat-value" data-count-target="3190"
-                    >3,19 Rb+</strong
-                  >
+                  <strong id="stat-subscribers" class="stat-value">3,19 Rb+</strong>
                 </div>
               </div>
               <p id="stat-footnote" class="stats-footnote">
@@ -285,6 +315,50 @@
           ></div>
 
           <div id="episode-grid" class="episode-grid"></div>
+        </div>
+      </section>
+
+      <section id="proses" class="bts-section">
+        <div class="container">
+          <div class="section-head-split reveal-up">
+            <div>
+              <p class="eyebrow">
+                <span class="eyebrow-code">03</span>
+                <span>DI BALIK LAYAR</span>
+              </p>
+              <h2 class="section-title">
+                Cara satu episode <em class="serif-accent">dibikin.</em>
+              </h2>
+            </div>
+            <p class="section-lead">
+              Scroll turun (atau tap nomor tahapnya) buat lihat alur dari nyari fakta sampai jadi
+              video Shorts.
+            </p>
+          </div>
+
+          <div class="bts-layout">
+            <div class="bts-sticky-col">
+              <div class="bts-monitor">
+                <div class="bts-monitor-bar">
+                  <span class="bts-monitor-title">ALUR PRODUKSI · MFZANID</span>
+                  <span id="bts-step-counter" class="bts-monitor-count">01 / 04</span>
+                </div>
+                <div id="bts-visual-stage" class="bts-visual-stage"></div>
+                <div class="bts-progress-track" aria-hidden="true">
+                  <div id="bts-progress-fill" class="bts-progress-fill"></div>
+                </div>
+              </div>
+
+              <div
+                id="bts-mobile-tabs"
+                class="bts-mobile-tabs"
+                role="toolbar"
+                aria-label="Pilih tahap produksi"
+              ></div>
+            </div>
+
+            <div id="bts-steps-list" class="bts-steps-list"></div>
+          </div>
         </div>
       </section>
 
@@ -338,8 +412,8 @@
 
             <div class="kreator-info-column reveal-up">
               <p class="eyebrow eyebrow-light">
-                <span class="eyebrow-code eyebrow-code-dark">03</span>
-                <span>DI BALIK LAYAR</span>
+                <span class="eyebrow-code eyebrow-code-dark">04</span>
+                <span>KREATOR</span>
               </p>
               <h2 class="section-title section-title-light">
                 Diky Muhamad <em class="serif-accent serif-accent-yellow">Fauzan.</em>
@@ -350,20 +424,43 @@
                 kamera. Ide, alur, sama revisinya tetap diatur langsung.
               </p>
 
-              <div class="workflow-box">
-                <div class="workflow-head">
-                  <span class="workflow-label">CARA 1 EPISODE DIBIKIN</span>
-                  <span class="workflow-tip">Klik tahapannya</span>
+              <div class="kreator-facts">
+                <div class="kfact-item">
+                  <span class="kfact-key">Animasi</span>
+                  <strong class="kfact-val">Remotion + Three.js</strong>
                 </div>
+                <div class="kfact-item">
+                  <span class="kfact-key">Panduan produksi</span>
+                  <strong class="kfact-val">Dokumen Brief .md</strong>
+                </div>
+                <div class="kfact-item">
+                  <span class="kfact-key">Fokus cerita</span>
+                  <strong class="kfact-val">Pertanian, Ternak, Ikan, Kebun</strong>
+                </div>
+                <div class="kfact-item">
+                  <span class="kfact-key">Potret sebelah</span>
+                  <strong class="kfact-val">Interaktif, bisa diacak & scan</strong>
+                </div>
+              </div>
 
-                <div
-                  id="workflow-tabs"
-                  class="workflow-tabs"
-                  role="tablist"
-                  aria-label="Tahapan produksi episode"
-                ></div>
-
-                <div id="workflow-panel" class="workflow-panel" role="tabpanel"></div>
+              <div class="kreator-actions">
+                <a
+                  href="https://www.youtube.com/@mfzanID"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-yellow"
+                  data-channel-link
+                >
+                  Buka YouTube @mfzanID ↗
+                </a>
+                <a
+                  href="https://www.instagram.com/mfzanid/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-dark-outline"
+                >
+                  DM Instagram
+                </a>
               </div>
             </div>
           </div>
@@ -375,7 +472,7 @@
           <div class="section-head-split reveal-up">
             <div>
               <p class="eyebrow">
-                <span class="eyebrow-code">04</span>
+                <span class="eyebrow-code">05</span>
                 <span>AKUN RESMI</span>
               </p>
               <h2 class="section-title">
@@ -397,7 +494,7 @@
           <div class="faq-grid">
             <div class="faq-intro reveal-up">
               <p class="eyebrow">
-                <span class="eyebrow-code">05</span>
+                <span class="eyebrow-code">06</span>
                 <span>TANYA JAWAB</span>
               </p>
               <h2 class="section-title">
